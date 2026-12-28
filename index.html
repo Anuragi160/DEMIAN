@@ -50,6 +50,7 @@ a:hover { text-decoration-thickness:2px; }
 .hero canvas { display:block; width:100%; height:clamp(150px, calc(16vw + 80px), 480px); touch-action:pan-y; }
 .hero .intro { max-width:var(--wrap); margin:0 auto; padding:8px 32px 0; display:grid;
                grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:48px; align-items:end; }
+.hero .intro.solo { grid-template-columns:minmax(0, 1fr); }
 .hero h1 { font-family:var(--text); font-weight:400; font-size:clamp(26px, 3.1vw, 40px); line-height:1.18;
            letter-spacing:-.005em; margin:0; max-width:24ch; }
 .hero .who { margin:0; color:var(--shale); font-size:17px; line-height:1.5; }
@@ -62,7 +63,6 @@ a:hover { text-decoration-thickness:2px; }
 .btn.solid { background:var(--graphite); color:var(--silt); }
 .btn:hover { background:var(--graphite); color:var(--silt); }
 .btn .dot { width:8px; height:8px; border-radius:50%; background:currentColor; }
-.note { color:var(--shale); font-size:15px; line-height:1.5; margin:18px 0 0; max-width:46ch; }
 
 /* sections */
 section.part { padding:120px 0 0; }
@@ -218,12 +218,7 @@ dialog.theater::backdrop { background:rgba(44,50,56,.58); backdrop-filter:blur(3
         
       </div>
     </div>
-    <div>
-      <p class="who"><b>Anuragi Thapa</b></p>
-      
-      <p class="note">The word above is <span id="grain-count">about 2,000</span> grains in a small DEM running in your
-        browser: they stand, collapse like Example 1 and are put back. Move the pointer through them while they flow.</p>
-    </div>
+    <div><p class="who"><b>Anuragi Thapa</b></p></div>
   </div>
 </header>
 <main class="wrap">
@@ -407,7 +402,6 @@ dialog.theater::backdrop { background:rgba(44,50,56,.58); backdrop-filter:blur(3
     var NB = [1, 0, -1, 1, 0, 1, 1, 1];                      /* the forward half of the 8 neighbour cells */
     var pointer = { x: -1e9, y: -1e9, on: false };
     var HOLD_FIRST = 1.6, HOLD = 2.8, FLOW = 4.4, BACK = 1.7;
-    var note = document.getElementById('grain-count');
 
     function setup() {
       var rect = cv.getBoundingClientRect();
@@ -466,7 +460,6 @@ dialog.theater::backdrop { background:rgba(44,50,56,.58); backdrop-filter:blur(3
       cell = 2.2 * r; gw = Math.ceil(W / cell) + 2; gh = Math.ceil(H / cell) + 2;
       head = new Int32Array(gw * gh); next = new Int32Array(n);
       C = 2 * 0.22 * Math.sqrt(K * 0.5);
-      if (note) note.textContent = n.toLocaleString('en-US');
       phase = 'hold'; tPhase = HOLD - HOLD_FIRST;
       draw();
     }
